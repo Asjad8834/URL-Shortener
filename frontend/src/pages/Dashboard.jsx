@@ -62,30 +62,28 @@ export default function Dashboard() {
         fetchUrls();
     }, []);
 
-    async function handleShorten(originalUrl) {
-        try {
-            const result = await createShortUrl(originalUrl);
+    
+async function handleShorten(originalUrl) {
+    try {
+        const result = await createShortUrl(originalUrl);
 
-            if (result?.shortCode) {
-                setQrUrl(
-                    result.shortUrl || getShortUrl(result.shortCode)
-                );
-            } else {
-                setError("URL was created, but its QR code could not be generated.");
-            }
+        await fetchUrls();
 
-            await fetchUrls();
+        // Always construct the short URL using the frontend API configuration
+        const shortUrl = getShortUrl(result.shortCode);
 
-            return result;
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to shorten this URL."
-            );
+        // Automatically display the QR code
+        setQrUrl(shortUrl);
 
-            throw err;
-        }
+        return {
+            ...result,
+            shortUrl,
+        };
+    } catch (error) {
+        throw error;
     }
+}
+
 
     async function handleCopy(shortCode) {
         try {
