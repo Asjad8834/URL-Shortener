@@ -2329,3 +2329,8 @@ tbody tr:last-child td {
     background: rgba(255, 118, 43, 0.18);
     border-color: rgba(255, 118, 43, 0.4);
 }
+
+.qr-preview-download {
+    grid-column: 1 / -1;
+    width: 100%;
+}
