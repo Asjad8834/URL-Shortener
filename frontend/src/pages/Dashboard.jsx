@@ -6,6 +6,7 @@ import {
     BarChart3,
     Activity,
     Copy,
+    Check,
     ExternalLink,
     QrCode,
 } from "lucide-react";
@@ -92,7 +93,7 @@ async function handleShorten(originalUrl) {
             );
 
             setCopiedCode(shortCode);
-            setTimeout(() => setCopiedCode(""), 1800);
+            setTimeout(() => setCopiedCode(""), 1200);
         } catch {
             setError("Unable to copy the URL.");
         }
@@ -252,13 +253,11 @@ async function handleShorten(originalUrl) {
 
                                     <button
                                         className="icon-button"
-                                        title="Copy short URL"
-                                        onClick={() =>
-                                            handleCopy(url.shortCode)
-                                        }
+                                        title={copiedCode === url.shortCode ? "Copied!" : "Copy short URL"}
+                                        onClick={() => handleCopy(url.shortCode)}
                                     >
                                         {copiedCode === url.shortCode
-                                            ? "Copied"
+                                            ? <Check size={16} />
                                             : <Copy size={16} />}
                                     </button>
 
