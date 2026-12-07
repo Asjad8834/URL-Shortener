@@ -44,7 +44,7 @@ async function createShortUrl(originalUrl) {
             });
 
             // Generate the complete short URL
-            const shortUrl = `${config.BASE_URL}/${newUrl.shortCode}`;
+            const shortUrl = `${config.BASE_URL}/api/urls/${newUrl.shortCode}`;
 
             // Return the created URL details
             return {
