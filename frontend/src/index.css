@@ -1421,6 +1421,36 @@ tbody tr:last-child td {
     margin-top: 17px;
 }
 
+
+.details-actions .share-button {
+    min-height: 40px;
+    padding: 0 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.details-actions .share-button:hover {
+    color: var(--orange-bright);
+    background: rgba(255, 132, 61, 0.12);
+    border-color: rgba(255, 132, 61, 0.35);
+}
+
+
 .url-information {
     margin-top: 23px;
 }
@@ -2250,4 +2280,52 @@ tbody tr:last-child td {
     .qr-placeholder {
         min-height: 200px;
     }
+}
+
+/* Share button inside URL table */
+.row-actions .share-button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border: 1px solid var(--border-color, rgba(255,255,255,0.08));
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary, #aab3c5);
+    cursor: pointer;
+}
+
+.row-actions .share-button span {
+    display: none;
+}
+
+.row-actions .share-button:hover {
+    background: rgba(255, 118, 43, 0.15);
+    color: #ff8b42;
+    border-color: rgba(255, 118, 43, 0.35);
+}
+
+/* QR preview share button */
+.qr-preview-actions .share-button {
+    flex: 1;
+    min-height: 42px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.06);
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.qr-preview-actions .share-button:hover {
+    background: rgba(255, 118, 43, 0.18);
+    border-color: rgba(255, 118, 43, 0.4);
 }

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import QRCodeModal from "../components/QRCodeModal";
+import ShareButton from "../components/ShareButton";
 
 import {
     getUrlDetails,
@@ -79,7 +80,9 @@ export default function UrlDetails() {
     if (loading) {
         return (
             <div className="page-container">
-                <div className="empty-state">Loading URL details...</div>
+                <div className="empty-state">
+                    Loading URL details...
+                </div>
             </div>
         );
     }
@@ -88,7 +91,7 @@ export default function UrlDetails() {
         return (
             <div className="page-container">
                 <button
-                    className="btn-secondary"
+                    className="back-button"
                     onClick={() => navigate("/links")}
                 >
                     <ArrowLeft size={16} />
@@ -97,7 +100,9 @@ export default function UrlDetails() {
 
                 <div className="empty-state">
                     <h2>URL not found</h2>
-                    <p>{error || "This shortened URL does not exist."}</p>
+                    <p>
+                        {error || "This shortened URL does not exist."}
+                    </p>
                 </div>
             </div>
         );
@@ -107,6 +112,7 @@ export default function UrlDetails() {
 
     return (
         <div className="page-container">
+
             <button
                 className="back-button"
                 onClick={() => navigate("/links")}
@@ -125,7 +131,9 @@ export default function UrlDetails() {
                 </div>
             </section>
 
+            {/* Shortened URL information */}
             <section className="url-details-card glass-panel">
+
                 <div className="details-card-heading">
                     <div className="details-icon">
                         <Link2 size={22} />
@@ -147,7 +155,9 @@ export default function UrlDetails() {
                     </a>
                 </div>
 
+                {/* Actions */}
                 <div className="details-actions">
+
                     <button
                         className="btn-primary"
                         onClick={handleCopy}
@@ -155,6 +165,8 @@ export default function UrlDetails() {
                         <Copy size={16} />
                         {copied ? "Copied!" : "Copy URL"}
                     </button>
+
+                    <ShareButton url={shortUrl} />
 
                     <button
                         className="btn-secondary"
@@ -173,14 +185,20 @@ export default function UrlDetails() {
                         <ExternalLink size={16} />
                         Open URL
                     </a>
+
                 </div>
             </section>
 
+            {/* Statistics */}
             <section className="stats-grid">
+
                 <div className="stats-card glass-panel">
                     <div className="stats-card-top">
                         <div>
-                            <p className="stats-card-title">Total Clicks</p>
+                            <p className="stats-card-title">
+                                Total Clicks
+                            </p>
+
                             <h2 className="stats-card-value">
                                 {(Number(url.clickCount) || 0).toLocaleString()}
                             </h2>
@@ -190,6 +208,7 @@ export default function UrlDetails() {
                             <MousePointerClick size={21} />
                         </div>
                     </div>
+
                     <div className="stats-card-bottom">
                         <span className="stats-card-description">
                             Total visits recorded
@@ -200,7 +219,10 @@ export default function UrlDetails() {
                 <div className="stats-card glass-panel">
                     <div className="stats-card-top">
                         <div>
-                            <p className="stats-card-title">Short Code</p>
+                            <p className="stats-card-title">
+                                Short Code
+                            </p>
+
                             <h2 className="stats-card-value">
                                 {url.shortCode}
                             </h2>
@@ -210,21 +232,26 @@ export default function UrlDetails() {
                             <Link2 size={21} />
                         </div>
                     </div>
+
                     <div className="stats-card-bottom">
                         <span className="stats-card-description">
                             Unique URL identifier
                         </span>
                     </div>
                 </div>
+
             </section>
 
+            {/* URL information */}
             <section className="url-information glass-panel">
+
                 <div className="section-heading">
                     <h2>URL Information</h2>
                 </div>
 
                 <div className="url-information-row">
                     <span>Original URL</span>
+
                     <a
                         href={url.originalUrl}
                         target="_blank"
@@ -244,6 +271,7 @@ export default function UrlDetails() {
                         <CalendarDays size={15} />
                         Created At
                     </span>
+
                     <strong>{formatDate(url.createdAt)}</strong>
                 </div>
 
@@ -252,20 +280,24 @@ export default function UrlDetails() {
                         <MousePointerClick size={15} />
                         Last Visited
                     </span>
+
                     <strong>
                         {url.lastVisitedAt
                             ? formatDate(url.lastVisitedAt)
                             : "Never visited"}
                     </strong>
                 </div>
+
             </section>
 
+            {/* QR Code Modal */}
             {qrOpen && (
                 <QRCodeModal
                     url={shortUrl}
                     onClose={() => setQrOpen(false)}
                 />
             )}
+
         </div>
     );
 }

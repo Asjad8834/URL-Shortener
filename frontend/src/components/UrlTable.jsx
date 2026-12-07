@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { getShortUrl } from "../services/api";
+import ShareButton from "./ShareButton";
 
 function formatDate(date) {
     if (!date) return "—";
@@ -31,7 +32,6 @@ export default function UrlTable({
     onQr,
     loading
 }) {
-
     const [copied, setCopied] = useState("");
 
     async function handleCopy(shortCode) {
@@ -54,7 +54,6 @@ export default function UrlTable({
     return (
         <section className="glass-panel table-panel">
 
-            {/* Table heading */}
             <div className="table-heading">
                 <div>
                     <h2>All shortened links</h2>
@@ -66,10 +65,8 @@ export default function UrlTable({
                 </span>
             </div>
 
-            {/* Table */}
             <div className="table-scroll">
                 <table>
-
                     <thead>
                         <tr>
                             <th>DESTINATION</th>
@@ -81,7 +78,6 @@ export default function UrlTable({
                     </thead>
 
                     <tbody>
-
                         {loading ? (
                             <tr>
                                 <td colSpan="5" className="empty-state">
@@ -97,7 +93,6 @@ export default function UrlTable({
                             </tr>
                         ) : (
                             urls.map((item) => {
-
                                 let hostname = item.originalUrl;
 
                                 try {
@@ -106,13 +101,12 @@ export default function UrlTable({
                                     // Keep original URL as fallback
                                 }
 
+                                const shortUrl = getShortUrl(item.shortCode);
+
                                 return (
                                     <tr key={item._id || item.shortCode}>
-
-                                        {/* Destination */}
                                         <td>
                                             <div className="destination-cell">
-
                                                 <span className="favicon-letter">
                                                     {hostname.charAt(0).toUpperCase()}
                                                 </span>
@@ -124,33 +118,27 @@ export default function UrlTable({
                                                         {item.originalUrl}
                                                     </small>
                                                 </div>
-
                                             </div>
                                         </td>
 
-                                        {/* Short URL */}
                                         <td>
                                             <span className="short-link-text">
-                                                {getShortUrl(item.shortCode)}
+                                                {shortUrl}
                                             </span>
                                         </td>
 
-                                        {/* Clicks */}
                                         <td>
                                             <span className="click-number">
                                                 {item.clickCount || 0}
                                             </span>
                                         </td>
 
-                                        {/* Creation date */}
                                         <td className="date-cell">
                                             {formatDate(item.createdAt)}
                                         </td>
 
-                                        {/* Actions */}
                                         <td>
                                             <div className="row-actions">
-
                                                 <button
                                                     className="table-action"
                                                     title="Copy short link"
@@ -171,10 +159,12 @@ export default function UrlTable({
                                                     <QrCode size={16} />
                                                 </button>
 
+                                                <ShareButton url={shortUrl} />
+
                                                 <a
                                                     className="table-action"
                                                     title="Open link"
-                                                    href={getShortUrl(item.shortCode)}
+                                                    href={shortUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
                                                 >
@@ -188,29 +178,23 @@ export default function UrlTable({
                                                 >
                                                     <Trash2 size={15} />
                                                 </button>
-
                                             </div>
                                         </td>
-
                                     </tr>
                                 );
                             })
                         )}
-
                     </tbody>
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="table-footer">
-
                 <span>
                     Page {pagination?.currentPage || page} of{" "}
                     {Math.max(1, pagination?.totalPages || 1)}
                 </span>
 
                 <div className="pagination">
-
                     <button
                         className="icon-button"
                         disabled={page <= 1 || loading}
@@ -232,10 +216,8 @@ export default function UrlTable({
                     >
                         <ChevronRight size={17} />
                     </button>
-
                 </div>
             </div>
-
         </section>
     );
 }

@@ -9,6 +9,8 @@ import {
     QrCode,
 } from "lucide-react";
 
+import ShareButton from "./ShareButton";
+
 export default function QRCodePreview({ url, onClose }) {
     const qrRef = useRef(null);
     const [copied, setCopied] = useState(false);
@@ -94,6 +96,8 @@ export default function QRCodePreview({ url, onClose }) {
                     {copied ? <Check size={15} /> : <Copy size={15} />}
                     {copied ? "Copied" : "Copy link"}
                 </button>
+
+                <ShareButton url={url} />
 
                 <button
                     className="qr-preview-download"
