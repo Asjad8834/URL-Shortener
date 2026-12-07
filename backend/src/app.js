@@ -11,10 +11,21 @@ const app = express();
 app.use(express.json());
 
 // CORS
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: config.FRONTEND_URL,
-  credentials: true  // allows browser requests to include credentials such as cookies
-}))
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true
+}));
 
 
 // Middleware
